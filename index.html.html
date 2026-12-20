@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Атлас-тест • Географія 11 клас</title>
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --paper: #fffdf9;
+      --ink: #16242b;
+      --muted: #5a6d75;
+      --accent: #0f5c6e;
+      --accent-soft: #e3f1f4;
+      --gold: #c98a2e;
+      --border: #d9d0c1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(15, 92, 110, 0.14) 1px, transparent 1px);
+      background-size: 22px 22px;
+      padding-bottom: 48px;
+    }
+
+    .progress-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(22, 36, 43, 0.92);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38b2ac, #f6ad55);
+      transition: width 0.25s ease;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 28px auto 0;
+      padding: 0 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #123542 0%, #0f5c6e 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px 30px;
+      box-shadow: 0 14px 30px rgba(22, 36, 43, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "🧭";
+      position: absolute;
+      right: 22px;
+      top: 14px;
+      font-size: 56px;
+      opacity: 0.22;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .student-card, .q-card, .actions-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-top: 16px;
+      box-shadow: 0 6px 18px rgba(22, 36, 43, 0.05);
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input[type="text"], select {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    input[type="text"]:focus, select:focus {
+      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+    }
+
+    .q-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-weight: 700;
+      font-size: 17px;
+    }
+
+    .q-num {
+      min-width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      border: 1px solid rgba(15, 92, 110, 0.25);
+    }
+
+    .options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .opt:hover {
+      background: #faf6ee;
+      border-color: var(--accent);
+    }
+
+    .opt input[type="radio"] {
+      accent-color: var(--accent);
+      transform: scale(1.15);
+    }
+
+    .actions-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-calc {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-calc:hover { background: #0b4755; }
+
+    .btn-reset {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .score-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #res {
+      width: 84px;
+      text-align: center;
+      font-weight: 700;
+      background: #f8f5ee;
+    }
+
+    .level-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #fff3dc;
+      color: #8a5609;
+      border: 1px solid rgba(201, 138, 46, 0.35);
+      font-size: 13px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-wrap">
+    <span id="progressText">Відповідей: 0 / 10</span>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <section class="hero">
+      <div class="tag">Картографічний журнал • UTF-8</div>
+      <h1>Географія — 11 клас</h1>
+      <p>Економічна і соціальна географія світу: оберіть один варіант у кожному блоці.</p>
+    </section>
+
+    <form id="form" onreset="очиститиФорму()">
+      <section class="student-card">
+        <div class="student-grid">
+          <label class="field">
+            Ім'я
+            <input type="text" name="firstName" placeholder="Наприклад, Олександр">
+          </label>
+          <label class="field">
+            Прізвище
+            <input type="text" name="lastName" placeholder="Наприклад, Руденко">
+          </label>
+          <label class="field">
+            Клас
+            <select name="className">
+              <option>11-А</option>
+              <option>11-Б</option>
+              <option>11-В</option>
+              <option>11-Г</option>
+              <option>11-Д</option>
+              <option>11-Е</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="q-card">
+        <div class="q-head"><span class="q-num">01</span> Яка країна є найбільшою за площею у світі?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q1" value="0"> Канада</label>
+          <label class="opt"><input type="radio" name="q1" value="1"> Росія</label>
+          <label class="opt"><input type="radio" name="q1" value="0"> Китай</label>
+        </div>
+      </section>
+
+      <section class="q-card">
+        <div class="q-head"><span class="q-num">02</span> Який показник комплексно оцінює рівень розвитку країни?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q2" value="0"> ВВП на душу населення</label>
+          <label class="opt"><input type="radio" name="q2" value="1"> Індекс людського розвитку (ІЛР)</label>
+          <label class="opt"><input type="radio" name="q2" value="0"> Сальдо міграції</label>
+        </div>
+      </section>
+
+      <section class="q-card">
+        <div class="q-head"><span class="q-num">03</span> Яка країна є одним із ключових експортерів нафти в ОПЕК?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q3" value="1"> Саудівська Аравія</label>
+          <label class="opt"><input type="radio" name="q3" value="0"> Норвегія</label>
+          <label class="opt"><input type="radio" name="q3" value="0"> Японія</label>
+        </div>
+      </section>
+
+      <section class="q-card">
+        <div class="q-head"><span class="q-num">04</span> Який тип відтворення населення переважає в Європі?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q4" value="0"> Розширений</label>
+          <label class="opt"><input type="radio" name="q4" value="1"> Звужений або простий</label>
+          <label class="opt"><input type="radio" name="q4" value="0"> Вибуховий</label>
+        </div>
+      </section>
+
+      <section class="q-card">
+        <div class="q-head"><span class="q-num">05</span> Яка країна Азії відома високотехнологічною електронікою?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q5" value="0"> Монголія</label>
+          <label class="opt"><input type="radio" name="q5" value="1"> Японія</label>
+          <label class="opt"><input type="radio" name="q5" value="0"> Ємен</label>
+        </div>
+      </section>
+
+      <section class="q-card">
+        <div class="q-head"><span class="q-num">06</span> Що таке урбанізація?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q6" value="1"> Зростання ролі міст і частки міського населення</label>
+          <label class="opt"><input type="radio" name="q6" value="0"> Переселення людей у сільську місцевість</label>
+          <label class="opt"><input type="radio" name="q6" value="0"> Зменшення кількості населення країни</label>
+        </div>
+      </section>
+
+      <section class="q-card">
+        <div class="q-head"><span class="q-num">07</span> Яка з названих країн входить до «Великої сімки» (G7)?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q7" value="0"> Бразилія</label>
+          <label class="opt"><input type="radio" name="q7" value="1"> Німеччина</label>
+          <label class="opt"><input type="radio" name="q7" value="0"> Індія</label>
+        </div>
+      </section>
+
+      <section class="q-card">
+        <div class="q-head"><span class="q-num">08</span> Яка форма державного правління в Україні?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q8" value="0"> Абсолютна монархія</label>
+          <label class="opt"><input type="radio" name="q8" value="1"> Республіка</label>
+          <label class="opt"><input type="radio" name="q8" value="0"> Федеративна монархія</label>
+        </div>
+      </section>
+
+      <section class="q-card">
+        <div class="q-head"><span class="q-num">09</span> Який регіон є лідером за виробництвом кави?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q9" value="1"> Латинська Америка</label>
+          <label class="opt"><input type="radio" name="q9" value="0"> Скандинавія</label>
+          <label class="opt"><input type="radio" name="q9" value="0"> Центральна Азія</label>
+        </div>
+      </section>
+
+      <section class="q-card">
+        <div class="q-head"><span class="q-num">10</span> Що таке транснаціональна корпорація (ТНК)?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q10" value="0"> Державний заповідник</label>
+          <label class="opt"><input type="radio" name="q10" value="0"> Міжнародний суд</label>
+          <label class="opt"><input type="radio" name="q10" value="1"> Компанія з філіями та виробництвом у кількох країнах</label>
+        </div>
+      </section>
+
+      <section class="actions-card">
+        <div class="btn-row">
+          <input type="button" class="btn-calc" value="Порахувати" onclick="порахувати()">
+          <input type="reset" class="btn-reset" value="Оновити форму">
+        </div>
+        <div class="score-box">
+          <input type="text" id="res" readonly placeholder="0 / 10">
+          <span class="level-pill" id="levelBadge">Рівень: —</span>
+        </div>
+      </section>
+    </form>
+  </div>
+
+  <script>
+    function оновитиПрогрес() {
+      let answered = 0;
+      for (let i = 1; i <= 10; i++) {
+        if (document.querySelector('input[name="q' + i + '"]:checked')) answered++;
+      }
+      document.getElementById("progressText").textContent = "Відповідей: " + answered + " / 10";
+      document.getElementById("progressFill").style.width = (answered * 10) + "%";
+    }
+
+    function порахувати() {
+      let бали = 0;
+      for (let i = 1; i <= 10; i++) {
+        const вибрано = document.querySelector('input[name="q' + i + '"]:checked');
+        if (вибрано && вибрано.value === "1") бали++;
+      }
+      document.getElementById("res").value = бали + " / 10";
+
+      const badge = document.getElementById("levelBadge");
+      if (бали >= 9) badge.textContent = "Рівень: Високий";
+      else if (бали >= 7) badge.textContent = "Рівень: Достатній";
+      else if (бали >= 4) badge.textContent = "Рівень: Середній";
+      else badge.textContent = "Рівень: Початковий";
+    }
+
+    function очиститиФорму() {
+      setTimeout(() => {
+        document.getElementById("res").value = "";
+        document.getElementById("levelBadge").textContent = "Рівень: —";
+        оновитиПрогрес();
+      }, 0);
+    }
+
+    document.getElementById("form").addEventListener("change", оновитиПрогрес);
+  </script>
+</body>
+</html>
